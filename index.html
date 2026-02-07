@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Arman Tariq - Portfolio</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/apps.css">
+    <link rel="stylesheet" href="css/terminal.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <div class="apple-logo"></div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Wallpaper -->
+    <div id="wallpaper" class="wallpaper dark"></div>
+
+    <!-- Top Menu Bar -->
+    <header class="menu-bar" id="menu-bar">
+        <div class="menu-left">
+            <span class="menu-apple"></span>
+            <span class="menu-finder">Finder</span>
+            <span class="menu-username">Syed Arman Tariq</span>
+        </div>
+        <div class="menu-right">
+            <span class="menu-wifi">📶</span>
+            <span class="menu-battery">🔋 100%</span>
+            <span class="menu-time" id="menu-time"></span>
+            <span class="menu-mute" id="mute-toggle">🔊</span>
+        </div>
+    </header>
+
+    <!-- Desktop Icons -->
+    <div class="desktop-icons" id="desktop-icons">
+        <div class="desktop-icon" data-app="about">
+            <div class="icon-img">👤</div>
+            <span class="icon-label">About Me</span>
+        </div>
+        <div class="desktop-icon" data-app="skills">
+            <div class="icon-img">🛠️</div>
+            <span class="icon-label">Skills</span>
+        </div>
+        <div class="desktop-icon" data-app="projects">
+            <div class="icon-img">📁</div>
+            <span class="icon-label">Projects</span>
+        </div>
+        <div class="desktop-icon" data-app="contact">
+            <div class="icon-img">📞</div>
+            <span class="icon-label">Contact</span>
+        </div>
+        <div class="desktop-icon" data-app="browser">
+            <div class="icon-img">🌐</div>
+            <span class="icon-label">Safari</span>
+        </div>
+        <div class="desktop-icon" data-app="terminal">
+            <div class="icon-img">💻</div>
+            <span class="icon-label">Terminal</span>
+        </div>
+        <div class="desktop-icon" data-app="calculator">
+            <div class="icon-img">🧮</div>
+            <span class="icon-label">Calculator</span>
+        </div>
+        <div class="desktop-icon" data-app="snake">
+            <div class="icon-img">🐍</div>
+            <span class="icon-label">Snake Game</span>
+        </div>
+        <div class="desktop-icon" data-app="tictactoe">
+            <div class="icon-img">⭕</div>
+            <span class="icon-label">Tic Tac Toe</span>
+        </div>
+        <div class="desktop-icon" data-app="settings">
+            <div class="icon-img">⚙️</div>
+            <span class="icon-label">Settings</span>
+        </div>
+    </div>
+
+    <!-- Window Container -->
+    <div id="window-container"></div>
+
+    <!-- Dock -->
+    <div class="dock" id="dock">
+        <div class="dock-items">
+            <div class="dock-item" data-app="about" title="About Me">
+                <div class="dock-icon">👤</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="skills" title="Skills">
+                <div class="dock-icon">🛠️</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="projects" title="Projects">
+                <div class="dock-icon">📁</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="browser" title="Safari">
+                <div class="dock-icon">🌐</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="terminal" title="Terminal">
+                <div class="dock-icon">💻</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="calculator" title="Calculator">
+                <div class="dock-icon">🧮</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="games" title="Games">
+                <div class="dock-icon">🎮</div>
+                <div class="dock-indicator"></div>
+                <div class="games-submenu">
+                    <div class="submenu-item" data-app="snake">🐍 Snake</div>
+                    <div class="submenu-item" data-app="tictactoe">⭕ Tic Tac Toe</div>
+                </div>
+            </div>
+            <div class="dock-item" data-app="contact" title="Contact">
+                <div class="dock-icon">📞</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="settings" title="Settings">
+                <div class="dock-icon">⚙️</div>
+                <div class="dock-indicator"></div>
+            </div>
+            <div class="dock-divider"></div>
+            <div class="dock-item trash" data-app="trash" title="Trash">
+                <div class="dock-icon">🗑️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Warning -->
+    <div class="mobile-warning" id="mobile-warning">
+        <div class="mobile-message">
+            <h2>Desktop Experience Recommended</h2>
+            <p>For the best MacOS experience, please view this portfolio on a desktop or laptop.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/soundManager.js"></script>
+    <script src="js/windowManager.js"></script>
+    <script src="js/apps/calculator.js"></script>
+    <script src="js/apps/snake.js"></script>
+    <script src="js/apps/tictactoe.js"></script>
+    <script src="js/apps/browser.js"></script>
+    <script src="js/apps/contact.js"></script>
+    <script src="js/apps/terminal.js"></script>
+    <script src="js/apps/aboutFolder.js"></script>
+    <script src="js/apps/skillsFolder.js"></script>
+    <script src="js/apps/projectsFolder.js"></script>
+    <script src="js/apps/settings.js"></script>
+    <script src="js/desktop.js"></script>
+</body>
+</html>

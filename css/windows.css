@@ -1,0 +1,228 @@
+/* ===== Window Base Styles ===== */
+.window {
+    position: absolute;
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-window);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 300px;
+    min-height: 200px;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+    animation: windowOpen 0.3s ease-out;
+}
+
+@keyframes windowOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.window.closing {
+    animation: windowClose 0.2s ease-in forwards;
+}
+
+@keyframes windowClose {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+.window.minimized {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.1);
+    transition: all var(--transition-slow);
+}
+
+.window.active {
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Window Title Bar ===== */
+.window-titlebar {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.05), transparent);
+    border-bottom: 1px solid var(--glass-border);
+    cursor: grab;
+    user-select: none;
+}
+
+.window-titlebar:active {
+    cursor: grabbing;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.window-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.window-btn::before {
+    content: '';
+    position: absolute;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.window-btn:hover::before {
+    opacity: 1;
+}
+
+.window-btn.close {
+    background: var(--close-red);
+}
+
+.window-btn.close::before {
+    content: '×';
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 10px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.window-btn.minimize {
+    background: var(--minimize-yellow);
+}
+
+.window-btn.minimize::before {
+    content: '−';
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 10px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.window-btn.maximize {
+    background: var(--maximize-green);
+}
+
+.window-btn.maximize::before {
+    content: '+';
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 10px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.window-title {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 0 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== Window Content ===== */
+.window-content {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+    position: relative;
+}
+
+.window-resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--text-muted) 50%);
+    opacity: 0.3;
+    border-bottom-right-radius: var(--radius-lg);
+}
+
+.window-resize-handle:hover {
+    opacity: 0.6;
+}
+
+/* ===== Light Mode Window ===== */
+.light-mode .window {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.light-mode .window-titlebar {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.02), transparent);
+}
+
+/* ===== Window Sizes ===== */
+.window-size-small {
+    width: 360px;
+    height: 480px;
+}
+
+.window-size-medium {
+    width: 600px;
+    height: 500px;
+}
+
+.window-size-large {
+    width: 800px;
+    height: 600px;
+}
+
+.window-size-xlarge {
+    width: 900px;
+    height: 650px;
+}
+
+/* ===== Window Positions (cascade) ===== */
+.window:nth-child(1) { top: 60px; left: 100px; }
+.window:nth-child(2) { top: 80px; left: 140px; }
+.window:nth-child(3) { top: 100px; left: 180px; }
+.window:nth-child(4) { top: 120px; left: 220px; }
+.window:nth-child(5) { top: 140px; left: 260px; }
+.window:nth-child(6) { top: 160px; left: 300px; }
+.window:nth-child(7) { top: 180px; left: 340px; }
+.window:nth-child(8) { top: 200px; left: 380px; }
+
+/* ===== Focus States ===== */
+.window:not(.active) .window-titlebar {
+    opacity: 0.7;
+}
+
+.window:not(.active) {
+    filter: brightness(0.95);
+}
